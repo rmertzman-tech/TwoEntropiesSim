@@ -1,1 +1,1791 @@
-<!doctype html><html><head><meta charset="utf-8"><meta content="ie=edge" http-equiv="x-ua-compatible"><title>Navigation</title><script defer="defer" src="main.js"></script></head><body><script src="https://appsforoffice.microsoft.com/lib/beta/hosted/excel.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Entropy Learning System | Ethics Beyond Boundaries</title>
+    <meta name="description" content="Interactive learning system for understanding thermodynamic and infospheric entropy coupling">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Mode Selection */
+        .mode-selection {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .mode-selection h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .mode-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .mode-btn {
+            background: white;
+            border: 3px solid #667eea;
+            padding: 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn:hover,
+        .mode-btn:focus {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        .mode-btn h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .mode-btn p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 40px;
+            display: none;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            background: #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Activity card */
+        .activity {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .activity.active {
+            display: block;
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .activity-title {
+            color: #667eea;
+            font-size: 1.8rem;
+        }
+
+        .activity-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-tutorial {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-check {
+            background: #fef3c7;
+            color: #78350f;
+        }
+
+        .badge-explore {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-journal {
+            background: #fce7f3;
+            color: #9f1239;
+        }
+
+        /* Simulator embed */
+        .simulator-embed {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .entropy-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .entropy-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .entropy-control {
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .entropy-control.thermo {
+            border-left: 4px solid #ef4444;
+        }
+
+        .entropy-control.info {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .entropy-control h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 15px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"]:focus {
+            outline: 3px solid #667eea;
+            outline-offset: 3px;
+        }
+
+        input[type="range"]::-webkit-slider-track {
+            height: 15px;
+            border-radius: 8px;
+        }
+
+        input[type="range"].thermo::-webkit-slider-track {
+            background: linear-gradient(to right, #fef3c7 0%, #fbbf24 35%, #f97316 60%, #ef4444 100%);
+        }
+
+        input[type="range"].info::-webkit-slider-track {
+            background: linear-gradient(to right, #dbeafe 0%, #93c5fd 35%, #3b82f6 60%, #1e40af 100%);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        input[type="range"]::-moz-range-track {
+            height: 15px;
+            border-radius: 8px;
+        }
+
+        input[type="range"].thermo::-moz-range-track {
+            background: linear-gradient(to right, #fef3c7 0%, #fbbf24 35%, #f97316 60%, #ef4444 100%);
+        }
+
+        input[type="range"].info::-moz-range-track {
+            background: linear-gradient(to right, #dbeafe 0%, #93c5fd 35%, #3b82f6 60%, #1e40af 100%);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .entropy-value {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* Quiz */
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-question h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .quiz-options {
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option:hover,
+        .quiz-option:focus {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .quiz-option input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            background: #d1fae5;
+            border-left: 4px solid #059669;
+            display: block;
+        }
+
+        .quiz-feedback.incorrect {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            display: block;
+        }
+
+        /* Journal response */
+        .journal-area {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        .journal-area:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .word-count {
+            text-align: right;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .char-limit-warning {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover,
+        button:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        button.secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        button.secondary:hover {
+            background: #f0f4ff;
+        }
+
+        /* Tutorial overlay */
+        .tutorial-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .tutorial-overlay.active {
+            display: flex;
+        }
+
+        .tutorial-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .tutorial-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .tutorial-step-indicator {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Completion badge */
+        .completion-badge {
+            background: #d1fae5;
+            border: 3px solid #059669;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .completion-badge h3 {
+            color: #059669;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .completion-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Export section */
+        .export-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .export-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .export-preview {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            margin: 20px 0;
+        }
+
+        /* Status indicators */
+        .status-complete {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .status-incomplete {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .sr-only {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        @media (prefers-contrast: high) {
+            .container {
+                border: 3px solid #000;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .instructions {
+            background: #e0f2fe;
+            border-left: 4px solid #0284c7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .instructions strong {
+            color: #0c4a6e;
+        }
+
+        .sim-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .sim-buttons button {
+            flex: 1;
+            min-width: 150px;
+            font-size: 0.9rem;
+            padding: 10px 15px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="container">
+        <header class="header" role="banner">
+            <h1>🔄 Two-Entropy Learning System</h1>
+            <p>Understanding How Personal and Systemic Degradation Are Coupled</p>
+        </header>
+
+        <!-- Mode Selection -->
+        <div id="modeSelection" class="mode-selection">
+            <h2>Choose Your Path</h2>
+            <p style="color: #666; margin-bottom: 20px;">Estimated time: ~1 hour for complete workbook</p>
+            
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="startMode('tutorial')" aria-label="Start with guided tutorial">
+                    <h3>📚 Guided Tutorial</h3>
+                    <p>Never used this before? Start here for step-by-step walkthrough (~15 min)</p>
+                </button>
+
+                <button class="mode-btn" onclick="startMode('workbook')" aria-label="Go directly to workbook activities">
+                    <h3>📝 Workbook Activities</h3>
+                    <p>Already know the basics? Jump straight to the activities (~45 min)</p>
+                </button>
+
+                <button class="mode-btn" onclick="continueProgress()" aria-label="Continue where you left off">
+                    <h3>🔄 Continue</h3>
+                    <p>Resume from where you left off</p>
+                    <p id="progressIndicator" style="margin-top: 10px; color: #667eea; font-weight: 600;"></p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content" role="main">
+            <!-- Progress Bar -->
+            <div class="progress-container" role="region" aria-label="Progress indicator">
+                <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-fill" id="progressFill">0%</div>
+                </div>
+                <div class="progress-text" id="progressText">Not started</div>
+            </div>
+
+            <!-- Activities Container -->
+            <div id="activitiesContainer"></div>
+
+            <!-- Export Section -->
+            <div id="exportSection" class="export-section" style="display: none;">
+                <h3>📄 Export Your Work</h3>
+                <p>Your journal responses are ready to submit. You can download as a text file or copy to clipboard.</p>
+                
+                <div class="button-group">
+                    <button onclick="exportToFile()" aria-label="Download responses as text file">
+                        💾 Download Text File
+                    </button>
+                    <button onclick="copyToClipboard()" class="secondary" aria-label="Copy responses to clipboard">
+                        📋 Copy to Clipboard
+                    </button>
+                    <button onclick="previewExport()" class="secondary" aria-label="Preview export format">
+                        👁️ Preview
+                    </button>
+                </div>
+
+                <div id="exportPreview" class="export-preview" style="display: none;" role="region" aria-label="Export preview">
+                    <!-- Preview content goes here -->
+                </div>
+
+                <div id="exportStatus" role="status" aria-live="polite" style="margin-top: 15px; font-weight: 600;"></div>
+            </div>
+        </main>
+
+        <!-- Tutorial Overlay -->
+        <div id="tutorialOverlay" class="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+            <div class="tutorial-box">
+                <div class="tutorial-step-indicator" id="tutorialStep" aria-live="polite"></div>
+                <h3 id="tutorialTitle"></h3>
+                <div id="tutorialContent"></div>
+                <div class="button-group">
+                    <button id="tutorialPrev" onclick="tutorialPrevious()" class="secondary">⬅️ Previous</button>
+                    <button id="tutorialNext" onclick="tutorialNext()">Next ➡️</button>
+                    <button onclick="skipTutorial()" class="secondary">Skip Tutorial</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen reader announcements -->
+        <div role="status" aria-live="assertive" aria-atomic="true" class="sr-only" id="srAnnouncements"></div>
+    </div>
+
+    <script>
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        
+        let state = {
+            currentActivity: 0,
+            completedActivities: new Set(),
+            tutorialStep: 0,
+            tutorialCompleted: false,
+            responses: {},
+            quizScores: {},
+            thermoValue: 30,
+            infoValue: 30,
+            studentName: '',
+            startTime: null,
+            activityTimes: {}
+        };
+
+        // Load saved state
+        function loadState() {
+            const saved = localStorage.getItem('twoEntropyState');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                state = {
+                    ...state,
+                    ...parsed,
+                    completedActivities: new Set(parsed.completedActivities || [])
+                };
+            }
+            updateProgressIndicator();
+        }
+
+        // Save state
+        function saveState() {
+            const toSave = {
+                ...state,
+                completedActivities: Array.from(state.completedActivities)
+            };
+            localStorage.setItem('twoEntropyState', JSON.stringify(toSave));
+        }
+
+        // ============================================
+        // ACTIVITY DEFINITIONS
+        // ============================================
+        
+        const activities = [
+            {
+                id: 'intro',
+                type: 'intro',
+                title: 'Welcome & Setup',
+                badge: 'Start Here',
+                badgeClass: 'badge-tutorial',
+                time: '2 min',
+                content: `
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">Welcome to the Two-Entropy Learning System. In this workbook, you'll explore how <strong>thermodynamic entropy</strong> (personal stress) and <strong>infospheric entropy</strong> (environmental disorder) are dynamically coupled.</p>
+                    
+                    <div class="instructions">
+                        <strong>What you'll do:</strong>
+                        <ul style="margin: 10px 0 10px 20px;">
+                            <li>Learn core concepts through self-graded quizzes</li>
+                            <li>Explore the simulator hands-on</li>
+                            <li>Reflect on your own experiences in journal responses</li>
+                            <li>Export your work for submission</li>
+                        </ul>
+                    </div>
+
+                    <p style="margin: 20px 0;"><strong>Estimated time:</strong> ~1 hour total</p>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <label for="studentName" style="display: block; font-weight: 600; margin-bottom: 10px;">
+                            Enter your name for the export file:
+                        </label>
+                        <input type="text" 
+                               id="studentName" 
+                               placeholder="Your name"
+                               style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;"
+                               value="${state.studentName || ''}"
+                               onchange="state.studentName = this.value; saveState();">
+                    </div>
+                `
+            },
+            {
+                id: 'baseline',
+                type: 'completion',
+                title: 'Activity 1: Baseline Assessment',
+                badge: 'Hands-On',
+                badgeClass: 'badge-explore',
+                time: '5 min',
+                content: `
+                    <div class="instructions">
+                        <strong>Instructions:</strong> Adjust both sliders to match YOUR current state right now. This is just for your own awareness - there are no wrong answers.
+                    </div>
+
+                    <div class="simulator-embed">
+                        <div class="entropy-controls">
+                            <div class="entropy-control thermo">
+                                <h3>🌡️ S_thermo (Your Stress)</h3>
+                                <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">How stressed/exhausted are you?</p>
+                                <input type="range" 
+                                       class="thermo" 
+                                       id="baselineThermo" 
+                                       min="0" 
+                                       max="100" 
+                                       value="30"
+                                       oninput="updateBaselineDisplay()"
+                                       aria-label="Your current stress level">
+                                <div class="entropy-value" id="baselineThermoValue">30%</div>
+                            </div>
+
+                            <div class="entropy-control info">
+                                <h3>🌐 S_info (Environment Quality)</h3>
+                                <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">How reliable/trustworthy is your environment?</p>
+                                <input type="range" 
+                                       class="info" 
+                                       id="baselineInfo" 
+                                       min="0" 
+                                       max="100" 
+                                       value="30"
+                                       oninput="updateBaselineDisplay()"
+                                       aria-label="Your environment quality level">
+                                <div class="entropy-value" id="baselineInfoValue">30%</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                            <p><strong>Your assessment:</strong></p>
+                            <p id="baselineInterpretation" style="margin-top: 10px; line-height: 1.8;"></p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 20px; color: #666;">Click "Complete & Continue" when you've reflected on your current state.</p>
+                `
+            },
+            {
+                id: 'quiz1',
+                type: 'quiz',
+                title: 'Concept Check 1: Understanding the Two Entropies',
+                badge: 'Self-Graded',
+                badgeClass: 'badge-check',
+                time: '5 min',
+                questions: [
+                    {
+                        question: 'What is thermodynamic entropy (S_thermo) in this model?',
+                        options: [
+                            'The quality of information in the environment',
+                            'Physical disorder in your biological system (stress, exhaustion, etc.)',
+                            'The amount of trust in institutions',
+                            'The complexity of social systems'
+                        ],
+                        correct: 1,
+                        explanation: 'Thermodynamic entropy refers to biological and physical disorder - stress hormones, exhaustion, cognitive overload, energy depletion.'
+                    },
+                    {
+                        question: 'What is infospheric entropy (S_info)?',
+                        options: [
+                            'How much information you have stored',
+                            'Your personal stress level',
+                            'Disorder in the shared information environment (misinformation, broken trust, etc.)',
+                            'The number of social media posts'
+                        ],
+                        correct: 2,
+                        explanation: 'Infospheric entropy is disorder in the shared information environment - misinformation, broken trust, institutional corruption, unclear communication.'
+                    },
+                    {
+                        question: 'What does "analytically distinct yet dynamically coupled" mean?',
+                        options: [
+                            'They are the same thing measured differently',
+                            'They are different things that don\'t affect each other',
+                            'They are different things that powerfully affect each other',
+                            'They are completely unrelated concepts'
+                        ],
+                        correct: 2,
+                        explanation: 'The two entropies are different phenomena (thermodynamic vs informational) but they strongly influence each other through feedback loops.'
+                    }
+                ]
+            },
+            {
+                id: 'coupling',
+                type: 'exploration',
+                title: 'Activity 2: Discovering the Coupling',
+                badge: 'Hands-On',
+                badgeClass: 'badge-explore',
+                time: '10 min',
+                content: `
+                    <div class="instructions">
+                        <strong>Part A: Path 1 - Infospheric → Thermodynamic</strong><br>
+                        Set S_info HIGH (80%) and S_thermo LOW (20%), then advance time to see what happens.
+                    </div>
+
+                    <div class="simulator-embed">
+                        <div class="entropy-controls">
+                            <div class="entropy-control thermo">
+                                <h3>🌡️ S_thermo</h3>
+                                <input type="range" 
+                                       class="thermo" 
+                                       id="couplingThermo" 
+                                       min="0" 
+                                       max="100" 
+                                       value="20"
+                                       oninput="updateCouplingDisplay()"
+                                       aria-label="Thermodynamic entropy level">
+                                <div class="entropy-value" id="couplingThermoValue">20%</div>
+                            </div>
+
+                            <div class="entropy-control info">
+                                <h3>🌐 S_info</h3>
+                                <input type="range" 
+                                       class="info" 
+                                       id="couplingInfo" 
+                                       min="0" 
+                                       max="100" 
+                                       value="80"
+                                       oninput="updateCouplingDisplay()"
+                                       aria-label="Infospheric entropy level">
+                                <div class="entropy-value" id="couplingInfoValue">80%</div>
+                            </div>
+                        </div>
+
+                        <div class="sim-buttons">
+                            <button onclick="advanceSimulation()" aria-label="Advance simulation one step">
+                                ⏭️ Advance 1 Step
+                            </button>
+                            <button onclick="resetSimulation()" class="secondary" aria-label="Reset simulation">
+                                🔄 Reset
+                            </button>
+                        </div>
+
+                        <div id="couplingFeedback" style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                            <p><strong>What's happening:</strong></p>
+                            <p id="couplingExplanation" style="margin-top: 10px; line-height: 1.8;"></p>
+                        </div>
+                    </div>
+
+                    <div class="instructions" style="margin-top: 30px;">
+                        <strong>Part B: Path 2 - Thermodynamic → Infospheric</strong><br>
+                        Now try the reverse: Set S_thermo HIGH (80%) and S_info LOW (20%), then advance time.
+                    </div>
+
+                    <p style="margin-top: 20px; color: #666;"><strong>Observation:</strong> Notice how each entropy PULLS the other one up over time. This is the dynamic coupling.</p>
+                `
+            },
+            {
+                id: 'quiz2',
+                type: 'quiz',
+                title: 'Concept Check 2: Understanding Coupling',
+                badge: 'Self-Graded',
+                badgeClass: 'badge-check',
+                time: '5 min',
+                questions: [
+                    {
+                        question: 'How does high S_info affect S_thermo?',
+                        options: [
+                            'It has no effect',
+                            'It decreases S_thermo',
+                            'It increases S_thermo by creating a stressful, confusing environment',
+                            'It only affects S_thermo if you\'re already stressed'
+                        ],
+                        correct: 2,
+                        explanation: 'High infospheric entropy (degraded environment) creates stress because it\'s confusing, untrustworthy, and threatening - which increases thermodynamic entropy.'
+                    },
+                    {
+                        question: 'How does high S_thermo affect S_info?',
+                        options: [
+                            'Stressed people maintain better information quality',
+                            'It has no effect on the environment',
+                            'Stressed people make more errors, spread misinfo, and break trust - degrading the infosphere',
+                            'It only affects S_info in large groups'
+                        ],
+                        correct: 2,
+                        explanation: 'When people are highly stressed (high S_thermo), they operate at low resolution - making errors, spreading misinformation, breaking trust - which degrades the infosphere for everyone.'
+                    },
+                    {
+                        question: 'What is a "downward spiral"?',
+                        options: [
+                            'When only one entropy increases',
+                            'When both entropies stay stable',
+                            'When both entropies feed each other and rise together in a cascade',
+                            'When entropy decreases over time'
+                        ],
+                        correct: 2,
+                        explanation: 'A downward spiral is when high entropy in one dimension increases entropy in the other, which further increases the first, creating a cascading failure.'
+                    }
+                ]
+            },
+            {
+                id: 'interventions',
+                type: 'exploration',
+                title: 'Activity 3: Testing Interventions',
+                badge: 'Hands-On',
+                badgeClass: 'badge-explore',
+                time: '10 min',
+                content: `
+                    <div class="instructions">
+                        <strong>Scenario:</strong> A healthcare system where both entropies are high (crisis state).
+                        Test different interventions and observe their effects.
+                    </div>
+
+                    <div class="simulator-embed">
+                        <div style="background: #fef2f2; padding: 20px; border-radius: 10px; border-left: 4px solid #dc2626; margin-bottom: 20px;">
+                            <strong>Current Crisis State:</strong><br>
+                            S_thermo: <span id="interventionThermoDisplay">80</span>% (nurses exhausted)<br>
+                            S_info: <span id="interventionInfoDisplay">75</span>% (system chaotic, trust broken)
+                        </div>
+
+                        <div class="sim-buttons">
+                            <button onclick="applyIntervention('rest')" aria-label="Apply rest and recovery intervention">
+                                😴 Rest & Recovery<br>
+                                <span style="font-size: 0.8rem;">(Reduces S_thermo only)</span>
+                            </button>
+                            <button onclick="applyIntervention('transparency')" aria-label="Apply transparency policy intervention">
+                                📢 Transparency Policy<br>
+                                <span style="font-size: 0.8rem;">(Reduces S_info only)</span>
+                            </button>
+                            <button onclick="applyIntervention('biobond')" aria-label="Apply BioBond intervention">
+                                🏥 BioBond<br>
+                                <span style="font-size: 0.8rem;">(Reduces BOTH)</span>
+                            </button>
+                            <button onclick="resetIntervention()" class="secondary" aria-label="Reset to crisis state">
+                                🔄 Reset
+                            </button>
+                        </div>
+
+                        <div id="interventionFeedback" style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                            <p id="interventionResult"><strong>Try each intervention and observe the results.</strong></p>
+                        </div>
+
+                        <div id="interventionHistory" style="margin-top: 20px; max-height: 200px; overflow-y: auto;">
+                            <!-- Intervention history appears here -->
+                        </div>
+                    </div>
+
+                    <div class="instructions" style="margin-top: 20px;">
+                        <strong>Key Learning:</strong> Notice that single-entropy interventions provide temporary relief, but both entropies tend to rise again due to coupling. Only dual-entropy interventions (like BioBonds) create stable improvement.
+                    </div>
+                `
+            },
+            {
+                id: 'journal',
+                type: 'journal',
+                title: 'Activity 4: Personal Application (GRADED)',
+                badge: 'Journal Response',
+                badgeClass: 'badge-journal',
+                time: '15 min',
+                prompt: `
+                    <div class="instructions">
+                        <strong>This response will be included in your export for grading.</strong>
+                    </div>
+
+                    <p style="margin: 20px 0; font-size: 1.05rem; line-height: 1.8;">
+                        Think about an institution you're part of (your workplace, this school, your family, a community organization). 
+                        Analyze it using the two-entropy framework.
+                    </p>
+
+                    <p style="margin-bottom: 15px;"><strong>Address the following:</strong></p>
+
+                    <ol style="margin-left: 20px; line-height: 2;">
+                        <li><strong>Identify the institution</strong> and briefly describe your role in it.</li>
+                        
+                        <li><strong>Estimate entropy levels:</strong>
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                <li>S_thermo (stress level of individuals): __%</li>
+                                <li>S_info (institutional disorder/trust level): __%</li>
+                                <li>What evidence supports these estimates?</li>
+                            </ul>
+                        </li>
+                        
+                        <li><strong>Analyze the coupling:</strong>
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                <li>Give a concrete example of high S_thermo creating S_info</li>
+                                <li>Give a concrete example of high S_info creating S_thermo</li>
+                            </ul>
+                        </li>
+                        
+                        <li><strong>Propose an intervention:</strong>
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                <li>What would reduce S_thermo?</li>
+                                <li>What would reduce S_info?</li>
+                                <li>How would you implement both simultaneously?</li>
+                            </ul>
+                        </li>
+
+                        <li><strong>Reflect on feasibility:</strong> What are the barriers to implementing your intervention? Who has the power to make these changes?</li>
+                    </ol>
+
+                    <p style="margin: 20px 0; color: #666;">
+                        <strong>Target:</strong> 400-600 words. Draw on your lived experience and be specific with examples.
+                    </p>
+                `
+            }
+        ];
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        function init() {
+            loadState();
+            
+            // Check if we have progress to resume
+            if (state.completedActivities.size > 0) {
+                document.getElementById('progressIndicator').textContent = 
+                    `${state.completedActivities.size} of ${activities.length} activities completed`;
+            } else {
+                document.getElementById('progressIndicator').textContent = 'Not started';
+            }
+        }
+
+        function updateProgressIndicator() {
+            const total = activities.length;
+            const completed = state.completedActivities.size;
+            const percent = Math.round((completed / total) * 100);
+            
+            const fill = document.getElementById('progressFill');
+            const text = document.getElementById('progressText');
+            
+            if (fill && text) {
+                fill.style.width = percent + '%';
+                fill.textContent = percent + '%';
+                fill.parentElement.setAttribute('aria-valuenow', percent);
+                text.textContent = `${completed} of ${total} activities completed`;
+            }
+        }
+
+        // ============================================
+        // MODE SELECTION
+        // ============================================
+        
+        function startMode(mode) {
+            if (mode === 'tutorial') {
+                startTutorial();
+            } else if (mode === 'workbook') {
+                document.getElementById('modeSelection').style.display = 'none';
+                document.getElementById('main-content').classList.add('active');
+                state.startTime = Date.now();
+                loadActivity(0);
+                saveState();
+            }
+        }
+
+        function continueProgress() {
+            document.getElementById('modeSelection').style.display = 'none';
+            document.getElementById('main-content').classList.add('active');
+            
+            // Find first incomplete activity
+            let nextActivity = 0;
+            for (let i = 0; i < activities.length; i++) {
+                if (!state.completedActivities.has(i)) {
+                    nextActivity = i;
+                    break;
+                }
+            }
+            
+            state.currentActivity = nextActivity;
+            loadActivity(nextActivity);
+        }
+
+        // ============================================
+        // TUTORIAL SYSTEM
+        // ============================================
+        
+        const tutorialSteps = [
+            {
+                title: 'Welcome to the Two-Entropy System',
+                content: `
+                    <p>In this tutorial, you'll learn about two types of disorder (entropy) that affect your ability to act ethically:</p>
+                    <ul style="margin: 15px 0 15px 20px; line-height: 1.8;">
+                        <li><strong>Thermodynamic Entropy (S_thermo):</strong> Your personal stress and exhaustion</li>
+                        <li><strong>Infospheric Entropy (S_info):</strong> Disorder in your information environment</li>
+                    </ul>
+                    <p>The key insight: These are <strong>different things</strong> that <strong>affect each other</strong>.</p>
+                `
+            },
+            {
+                title: 'What is Thermodynamic Entropy?',
+                content: `
+                    <p style="margin-bottom: 15px;">S_thermo is physical disorder in your biological system:</p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Stress hormones flooding your system</li>
+                        <li>Sleep deprivation</li>
+                        <li>Exhaustion and burnout</li>
+                        <li>Cognitive overload</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Effect:</strong> When S_thermo is high, you lose "resolution" - you can only think in simple, black-and-white terms. Complex moral reasoning becomes impossible.</p>
+                `
+            },
+            {
+                title: 'What is Infospheric Entropy?',
+                content: `
+                    <p style="margin-bottom: 15px;">S_info is disorder in the shared information environment:</p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Misinformation spreading</li>
+                        <li>Trust breaking down</li>
+                        <li>Institutions becoming unreliable</li>
+                        <li>Communication fragmenting</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Effect:</strong> When S_info is high, the environment becomes confusing, hostile, and unpredictable - which is stressful for everyone.</p>
+                `
+            },
+            {
+                title: 'How They\'re Connected (The Coupling)',
+                content: `
+                    <p style="margin-bottom: 15px;">Here's the critical insight: <strong>They feed each other</strong>.</p>
+                    
+                    <div style="background: #fef3c7; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #f59e0b;">
+                        <strong>Path 1:</strong> High S_info → Confusing environment → Stress response → High S_thermo
+                    </div>
+
+                    <div style="background: #dbeafe; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #3b82f6;">
+                        <strong>Path 2:</strong> High S_thermo → Can't think clearly → Make errors, break trust → High S_info
+                    </div>
+
+                    <p style="margin-top: 15px;">This creates feedback loops - either <strong>downward spirals</strong> (both rising) or <strong>upward spirals</strong> (both falling).</p>
+                `
+            },
+            {
+                title: 'Why This Matters for Ethics',
+                content: `
+                    <p style="margin-bottom: 15px;">Traditional ethics says: "Be virtuous. Do the right thing."</p>
+                    
+                    <p style="margin-bottom: 15px;"><strong>Problem:</strong> This assumes you HAVE the capacity (low S_thermo) and the environment supports it (low S_info).</p>
+                    
+                    <p style="margin-bottom: 15px;">When entropy is high on either dimension, ethical action becomes difficult or impossible.</p>
+                    
+                    <p style="margin-top: 20px;"><strong>Information Ethics says:</strong> "Maintain the conditions - both personal and systemic - that make ethical action possible."</p>
+                `
+            },
+            {
+                title: 'Ready to Explore!',
+                content: `
+                    <p style="margin-bottom: 15px;">Now you'll work through activities that let you:</p>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>✅ Assess your own entropy levels</li>
+                        <li>✅ Test how the coupling works</li>
+                        <li>✅ Experiment with interventions</li>
+                        <li>✅ Apply this to your own life</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 1.1rem;">Let's begin!</p>
+                `
+            }
+        ];
+
+        function startTutorial() {
+            state.tutorialStep = 0;
+            document.getElementById('tutorialOverlay').classList.add('active');
+            showTutorialStep();
+        }
+
+        function showTutorialStep() {
+            const step = tutorialSteps[state.tutorialStep];
+            document.getElementById('tutorialStep').textContent = 
+                `Step ${state.tutorialStep + 1} of ${tutorialSteps.length}`;
+            document.getElementById('tutorialTitle').textContent = step.title;
+            document.getElementById('tutorialContent').innerHTML = step.content;
+            
+            // Button states
+            document.getElementById('tutorialPrev').disabled = state.tutorialStep === 0;
+            document.getElementById('tutorialNext').textContent = 
+                state.tutorialStep === tutorialSteps.length - 1 ? 'Start Activities ➡️' : 'Next ➡️';
+        }
+
+        function tutorialNext() {
+            if (state.tutorialStep < tutorialSteps.length - 1) {
+                state.tutorialStep++;
+                showTutorialStep();
+            } else {
+                completeTutorial();
+            }
+        }
+
+        function tutorialPrevious() {
+            if (state.tutorialStep > 0) {
+                state.tutorialStep--;
+                showTutorialStep();
+            }
+        }
+
+        function skipTutorial() {
+            if (confirm('Skip the tutorial? You can always review the concepts in the workbook.')) {
+                completeTutorial();
+            }
+        }
+
+        function completeTutorial() {
+            document.getElementById('tutorialOverlay').classList.remove('active');
+            state.tutorialCompleted = true;
+            saveState();
+            startMode('workbook');
+        }
+
+        // ============================================
+        // ACTIVITY LOADING
+        // ============================================
+        
+        function loadActivity(index) {
+            const activity = activities[index];
+            state.currentActivity = index;
+            
+            const container = document.getElementById('activitiesContainer');
+            container.innerHTML = '';
+            
+            const activityEl = document.createElement('div');
+            activityEl.className = 'activity active';
+            activityEl.id = `activity-${activity.id}`;
+            
+            let content = `
+                <div class="activity-header">
+                    <h2 class="activity-title">${activity.title}</h2>
+                    <div>
+                        <span class="activity-badge ${activity.badgeClass}">${activity.badge}</span>
+                        <span style="margin-left: 10px; color: #666; font-size: 0.9rem;">⏱️ ${activity.time}</span>
+                    </div>
+                </div>
+            `;
+            
+            if (activity.type === 'intro') {
+                content += activity.content;
+                content += `
+                    <div class="button-group">
+                        <button onclick="completeActivity(${index})">Start Activities ➡️</button>
+                    </div>
+                `;
+            } else if (activity.type === 'completion' || activity.type === 'exploration') {
+                content += activity.content;
+                content += `
+                    <div class="button-group">
+                        <button onclick="completeActivity(${index})">Complete & Continue ➡️</button>
+                        ${index > 0 ? `<button onclick="loadActivity(${index - 1})" class="secondary">⬅️ Previous</button>` : ''}
+                    </div>
+                `;
+            } else if (activity.type === 'quiz') {
+                content += `<div id="quiz-${activity.id}">`;
+                activity.questions.forEach((q, i) => {
+                    content += `
+                        <div class="quiz-question">
+                            <h4>Question ${i + 1}: ${q.question}</h4>
+                            <div class="quiz-options">
+                                ${q.options.map((opt, j) => `
+                                    <label class="quiz-option">
+                                        <input type="radio" 
+                                               name="q${i}" 
+                                               value="${j}"
+                                               onchange="checkQuizAnswer(${index}, ${i}, ${j}, ${q.correct})">
+                                        ${opt}
+                                    </label>
+                                `).join('')}
+                            </div>
+                            <div class="quiz-feedback" id="feedback-${activity.id}-${i}"></div>
+                        </div>
+                    `;
+                });
+                content += `</div>`;
+                content += `
+                    <div class="button-group">
+                        <button id="quizContinue-${activity.id}" onclick="completeActivity(${index})" disabled>
+                            Continue ➡️
+                        </button>
+                        ${index > 0 ? `<button onclick="loadActivity(${index - 1})" class="secondary">⬅️ Previous</button>` : ''}
+                    </div>
+                `;
+            } else if (activity.type === 'journal') {
+                content += activity.prompt;
+                const savedResponse = state.responses[activity.id] || '';
+                content += `
+                    <textarea id="journal-${activity.id}" 
+                              class="journal-area" 
+                              placeholder="Write your response here..."
+                              oninput="updateWordCount('${activity.id}')"
+                              aria-label="Journal response text area">${savedResponse}</textarea>
+                    <div class="word-count" id="wordcount-${activity.id}">0 words</div>
+                `;
+                content += `
+                    <div class="button-group">
+                        <button onclick="completeActivity(${index})">Save & Continue ➡️</button>
+                        ${index > 0 ? `<button onclick="loadActivity(${index - 1})" class="secondary">⬅️ Previous</button>` : ''}
+                        <button onclick="autoSaveJournal('${activity.id}')" class="secondary">💾 Save Draft</button>
+                    </div>
+                `;
+            }
+            
+            activityEl.innerHTML = content;
+            container.appendChild(activityEl);
+            
+            // Initialize activity-specific functionality
+            if (activity.id === 'baseline') {
+                updateBaselineDisplay();
+            } else if (activity.id === 'coupling') {
+                updateCouplingDisplay();
+            } else if (activity.id === 'interventions') {
+                resetIntervention();
+            } else if (activity.type === 'journal') {
+                updateWordCount(activity.id);
+            }
+            
+            updateProgressIndicator();
+            window.scrollTo(0, 0);
+            saveState();
+        }
+
+        function completeActivity(index) {
+            const activity = activities[index];
+            
+            // Save journal response if applicable
+            if (activity.type === 'journal') {
+                const textarea = document.getElementById(`journal-${activity.id}`);
+                if (textarea) {
+                    state.responses[activity.id] = textarea.value;
+                }
+            }
+            
+            state.completedActivities.add(index);
+            
+            // Record completion time
+            if (!state.activityTimes[activity.id]) {
+                state.activityTimes[activity.id] = Date.now();
+            }
+            
+            saveState();
+            
+            if (index < activities.length - 1) {
+                loadActivity(index + 1);
+            } else {
+                showCompletion();
+            }
+        }
+
+        function showCompletion() {
+            const container = document.getElementById('activitiesContainer');
+            container.innerHTML = `
+                <div class="completion-badge">
+                    <div class="completion-icon">🎉</div>
+                    <h3>Workbook Complete!</h3>
+                    <p>You've finished all activities. Your work is ready to export.</p>
+                    <p style="margin-top: 15px; color: #666;">
+                        Time spent: ${getTimeSpent()}
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('exportSection').style.display = 'block';
+        }
+
+        function getTimeSpent() {
+            if (!state.startTime) return 'Unknown';
+            const minutes = Math.round((Date.now() - state.startTime) / 60000);
+            return `${minutes} minutes`;
+        }
+
+        // ============================================
+        // SIMULATOR FUNCTIONS
+        // ============================================
+        
+        function updateBaselineDisplay() {
+            const thermo = document.getElementById('baselineThermo').value;
+            const info = document.getElementById('baselineInfo').value;
+            
+            document.getElementById('baselineThermoValue').textContent = thermo + '%';
+            document.getElementById('baselineInfoValue').textContent = info + '%';
+            
+            state.thermoValue = parseInt(thermo);
+            state.infoValue = parseInt(info);
+            
+            // Interpretation
+            let interpretation = '';
+            const avg = (parseInt(thermo) + parseInt(info)) / 2;
+            
+            if (avg < 35) {
+                interpretation = `<span class="status-complete">✅ Both entropies are low.</span> You're in a relatively stable state - low personal stress and a supportive environment. This is sustainable for ethical action.`;
+            } else if (avg < 55) {
+                interpretation = `<span style="color: #f59e0b;">⚠️ Moderate entropy.</span> Either you're stressed OR your environment is degraded (or both moderately). Watch for cascade effects.`;
+            } else if (avg < 75) {
+                interpretation = `<span class="status-incomplete">🚨 High entropy.</span> You're in the danger zone. High stress and/or degraded environment make ethical action very difficult. Intervention needed.`;
+            } else {
+                interpretation = `<span class="status-incomplete">☠️ Critical entropy.</span> Both dimensions are in crisis. The feedback loop is likely active - each entropy feeding the other. Immediate intervention required.`;
+            }
+            
+            document.getElementById('baselineInterpretation').innerHTML = interpretation;
+        }
+
+        let simulationSteps = 0;
+
+        function updateCouplingDisplay() {
+            const thermo = document.getElementById('couplingThermo').value;
+            const info = document.getElementById('couplingInfo').value;
+            
+            document.getElementById('couplingThermoValue').textContent = thermo + '%';
+            document.getElementById('couplingInfoValue').textContent = info + '%';
+            
+            state.thermoValue = parseInt(thermo);
+            state.infoValue = parseInt(info);
+            
+            updateCouplingExplanation();
+        }
+
+        function updateCouplingExplanation() {
+            const thermo = state.thermoValue;
+            const info = state.infoValue;
+            const diff = Math.abs(thermo - info);
+            
+            let explanation = '';
+            
+            if (diff > 40) {
+                if (thermo > info) {
+                    explanation = `<strong>High S_thermo, Low S_info:</strong> You're stressed but the environment is good. Over time, your stress will likely degrade the infosphere (you'll make errors, break trust). Advance the simulation to see this happen.`;
+                } else {
+                    explanation = `<strong>High S_info, Low S_thermo:</strong> The environment is degraded but you're calm. Over time, the confusing environment will create stress for you. Advance the simulation to see this happen.`;
+                }
+            } else {
+                explanation = `Both entropies are similar. The coupling will maintain this state or amplify it (upward or downward spiral depending on level).`;
+            }
+            
+            if (simulationSteps > 0) {
+                explanation += `<br><br><strong>After ${simulationSteps} steps:</strong> Notice how the entropies are converging. This is the dynamic coupling in action.`;
+            }
+            
+            document.getElementById('couplingExplanation').innerHTML = explanation;
+        }
+
+        function advanceSimulation() {
+            simulationSteps++;
+            
+            // Coupling effect
+            const thermoInfluence = state.thermoValue * 0.15;
+            const infoInfluence = state.infoValue * 0.15;
+            
+            state.thermoValue = Math.min(100, Math.max(0, state.thermoValue + infoInfluence - 3));
+            state.infoValue = Math.min(100, Math.max(0, state.infoValue + thermoInfluence - 3));
+            
+            document.getElementById('couplingThermo').value = state.thermoValue;
+            document.getElementById('couplingInfo').value = state.infoValue;
+            
+            updateCouplingDisplay();
+        }
+
+        function resetSimulation() {
+            simulationSteps = 0;
+            state.thermoValue = 20;
+            state.infoValue = 80;
+            document.getElementById('couplingThermo').value = 20;
+            document.getElementById('couplingInfo').value = 80;
+            updateCouplingDisplay();
+        }
+
+        let interventionThermo = 80;
+        let interventionInfo = 75;
+        let interventionHistory = [];
+
+        function resetIntervention() {
+            interventionThermo = 80;
+            interventionInfo = 75;
+            interventionHistory = [];
+            updateInterventionDisplay();
+        }
+
+        function updateInterventionDisplay() {
+            document.getElementById('interventionThermoDisplay').textContent = interventionThermo;
+            document.getElementById('interventionInfoDisplay').textContent = interventionInfo;
+            
+            // Update history
+            const historyDiv = document.getElementById('interventionHistory');
+            if (interventionHistory.length > 0) {
+                historyDiv.innerHTML = '<strong>Intervention History:</strong><br>' + 
+                    interventionHistory.map(h => `<div style="margin: 5px 0; padding: 8px; background: #f8f9fa; border-radius: 5px;">${h}</div>`).join('');
+            }
+        }
+
+        function applyIntervention(type) {
+            let message = '';
+            let thermoChange = 0;
+            let infoChange = 0;
+            
+            switch(type) {
+                case 'rest':
+                    thermoChange = -20;
+                    message = `😴 Rest & Recovery applied: S_thermo reduced by 20. But S_info unchanged - stress will likely return.`;
+                    break;
+                case 'transparency':
+                    infoChange = -20;
+                    message = `📢 Transparency Policy applied: S_info reduced by 20. But S_thermo unchanged - people still stressed.`;
+                    break;
+                case 'biobond':
+                    thermoChange = -25;
+                    infoChange = -25;
+                    message = `🏥 BioBond applied: BOTH entropies reduced by 25. Dual intervention creates stable improvement!`;
+                    break;
+            }
+            
+            interventionThermo = Math.max(0, interventionThermo + thermoChange);
+            interventionInfo = Math.max(0, interventionInfo + infoChange);
+            
+            interventionHistory.push(message);
+            
+            document.getElementById('interventionResult').innerHTML = `<strong style="color: #059669;">✓ ${message}</strong>`;
+            
+            updateInterventionDisplay();
+            
+            // Simulate coupling effect over 3 steps
+            setTimeout(() => {
+                const coupling = (interventionThermo * 0.1) + (interventionInfo * 0.1);
+                interventionThermo = Math.min(100, interventionThermo + coupling);
+                interventionInfo = Math.min(100, interventionInfo + coupling);
+                updateInterventionDisplay();
+                
+                if (type !== 'biobond') {
+                    document.getElementById('interventionResult').innerHTML += `<br><br><span style="color: #f59e0b;">⚠️ Over time: Coupling pulls entropies back up. Single-entropy interventions are not sustainable.</span>`;
+                } else {
+                    document.getElementById('interventionResult').innerHTML += `<br><br><span style="color: #059669;">✓ System stabilizing: Both entropies low means less coupling pressure. This is sustainable.</span>`;
+                }
+            }, 1500);
+        }
+
+        // ============================================
+        // QUIZ FUNCTIONS
+        // ============================================
+        
+        function checkQuizAnswer(activityIndex, questionIndex, selected, correct) {
+            const activity = activities[activityIndex];
+            const feedback = document.getElementById(`feedback-${activity.id}-${questionIndex}`);
+            const question = activity.questions[questionIndex];
+            
+            if (selected === correct) {
+                feedback.className = 'quiz-feedback correct';
+                feedback.innerHTML = `<strong>✓ Correct!</strong> ${question.explanation}`;
+            } else {
+                feedback.className = 'quiz-feedback incorrect';
+                feedback.innerHTML = `<strong>✗ Not quite.</strong> ${question.explanation}`;
+            }
+            
+            // Check if all questions answered
+            const allAnswered = activity.questions.every((q, i) => {
+                const name = `q${i}`;
+                return document.querySelector(`input[name="${name}"]:checked`);
+            });
+            
+            if (allAnswered) {
+                document.getElementById(`quizContinue-${activity.id}`).disabled = false;
+            }
+        }
+
+        // ============================================
+        // JOURNAL FUNCTIONS
+        // ============================================
+        
+        function updateWordCount(activityId) {
+            const textarea = document.getElementById(`journal-${activityId}`);
+            const countDiv = document.getElementById(`wordcount-${activityId}`);
+            
+            if (textarea && countDiv) {
+                const text = textarea.value.trim();
+                const words = text ? text.split(/\s+/).length : 0;
+                countDiv.textContent = `${words} words`;
+                
+                if (words < 400) {
+                    countDiv.className = 'word-count';
+                } else if (words <= 600) {
+                    countDiv.className = 'word-count status-complete';
+                } else {
+                    countDiv.className = 'word-count char-limit-warning';
+                    countDiv.textContent = `${words} words (recommended: 400-600)`;
+                }
+            }
+        }
+
+        function autoSaveJournal(activityId) {
+            const textarea = document.getElementById(`journal-${activityId}`);
+            if (textarea) {
+                state.responses[activityId] = textarea.value;
+                saveState();
+                
+                // Show feedback
+                const status = document.getElementById('srAnnouncements');
+                status.textContent = 'Draft saved';
+                setTimeout(() => status.textContent = '', 2000);
+                
+                alert('Draft saved! Your response is stored locally.');
+            }
+        }
+
+        // ============================================
+        // EXPORT FUNCTIONS
+        // ============================================
+        
+        function generateExportText() {
+            const name = state.studentName || 'Student';
+            const date = new Date().toLocaleDateString();
+            const time = getTimeSpent();
+            
+            let text = `=============================================
+TWO-ENTROPY LEARNING SYSTEM
+Workbook Responses
+=============================================
+
+Student Name: ${name}
+Date Completed: ${date}
+Time Spent: ${time}
+
+=============================================
+
+`;
+
+            // Add journal response
+            const journalActivity = activities.find(a => a.id === 'journal');
+            if (journalActivity && state.responses.journal) {
+                text += `GRADED RESPONSE: ${journalActivity.title}
+---------------------------------------------
+
+${state.responses.journal}
+
+---------------------------------------------
+Word Count: ${state.responses.journal.trim().split(/\s+/).length}
+
+=============================================
+
+`;
+            }
+
+            // Add baseline assessment
+            text += `BASELINE ASSESSMENT RESULTS
+---------------------------------------------
+
+Your self-reported entropy levels:
+- S_thermo (Personal Stress): ${state.thermoValue}%
+- S_info (Environment Quality): ${state.infoValue}%
+
+This data was captured during Activity 1.
+
+=============================================
+
+`;
+
+            text += `COMPLETION STATUS
+---------------------------------------------
+
+Activities Completed: ${state.completedActivities.size} of ${activities.length}
+
+`;
+
+            activities.forEach((activity, index) => {
+                const completed = state.completedActivities.has(index);
+                text += `${completed ? '✓' : '○'} ${activity.title}\n`;
+            });
+
+            text += `
+=============================================
+
+This export was generated by the Two-Entropy Learning System.
+Ethics Beyond Boundaries | Saint Petersburg College
+
+For questions about this assignment, contact your instructor.
+
+=============================================
+`;
+
+            return text;
+        }
+
+        function exportToFile() {
+            const text = generateExportText();
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Two_Entropy_Workbook_${state.studentName || 'Student'}_${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            document.getElementById('exportStatus').innerHTML = 
+                '<span class="status-complete">✓ File downloaded! Submit this file to your instructor.</span>';
+        }
+
+        function copyToClipboard() {
+            const text = generateExportText();
+            
+            navigator.clipboard.writeText(text).then(() => {
+                document.getElementById('exportStatus').innerHTML = 
+                    '<span class="status-complete">✓ Copied to clipboard! You can now paste this into your journal or assignment submission.</span>';
+            }).catch(err => {
+                // Fallback for browsers that don't support clipboard API
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                document.getElementById('exportStatus').innerHTML = 
+                    '<span class="status-complete">✓ Copied to clipboard!</span>';
+            });
+        }
+
+        function previewExport() {
+            const preview = document.getElementById('exportPreview');
+            preview.textContent = generateExportText();
+            preview.style.display = 'block';
+        }
+
+        // ============================================
+        // INITIALIZATION ON LOAD
+        // ============================================
+        
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
